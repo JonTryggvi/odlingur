@@ -220,7 +220,10 @@ if( function_exists('acf_add_options_page') ) {
 // Add Google API key for Advanced Custom Fields
 function my_acf_init() {
 
-  acf_update_setting('google_api_key', 'AIzaSyCD61O31_QHfKo1rPqQBjGNZPfda6rCGgY');
+  // Define GOOGLE_MAPS_API_KEY in wp-config.php. Without it, ACF gets no Maps key.
+  if ( defined('GOOGLE_MAPS_API_KEY') && GOOGLE_MAPS_API_KEY ) {
+    acf_update_setting('google_api_key', GOOGLE_MAPS_API_KEY);
+  }
 }
 
 add_action('acf/init', 'my_acf_init');
